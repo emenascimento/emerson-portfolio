@@ -148,8 +148,8 @@ export default function CaseEN() {
               
               {/* Intermediate Image */}
               <ZoomableImage 
-                src="/print-codigo.jpg" 
-                alt="Code snippet of the navbar component" 
+                src="/case-portfolio/print-codigo.png" 
+                alt="Development environment showing React and Tailwind CSS portfolio code" 
                 fill 
                 className="object-cover"
                 wrapperClassName="w-full mt-4 rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 dark:border-zinc-800 aspect-video relative"

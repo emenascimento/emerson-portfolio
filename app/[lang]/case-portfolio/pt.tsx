@@ -148,8 +148,8 @@ export default function CasePT() {
               
               {/* Imagem Intermediária */}
               <ZoomableImage 
-                src="/print-codigo.jpg" 
-                alt="Trecho de código do componente da navbar" 
+                src="/case-portfolio/print-codigo.png" 
+                alt="Ambiente de desenvolvimento exibindo código React e Tailwind CSS do portfólio" 
                 fill 
                 className="object-cover"
                 wrapperClassName="w-full mt-4 rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 dark:border-zinc-800 aspect-video relative"
