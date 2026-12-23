@@ -11,6 +11,13 @@ interface ResumeModalProps {
 
 export function ResumeModal({ className, children, lang = 'pt' }: ResumeModalProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const isEn = lang === 'en';
+  const pdfSrc = isEn
+    ? '/Resume_Emerson_Nascimento_2026_EN.pdf'
+    : '/Curriculo_Emerson_Nascimento_2026.pdf';
+  const downloadFilename = isEn
+    ? 'Resume-Emerson-Nascimento.pdf'
+    : 'Curriculo-Emerson-Nascimento.pdf';
 
   return (
     <>
@@ -19,7 +26,7 @@ export function ResumeModal({ className, children, lang = 'pt' }: ResumeModalPro
         onClick={() => setIsOpen(true)}
         className={className || "text-zinc-700 dark:text-zinc-300 hover:text-[#155dfc] dark:hover:text-[#155dfc] cursor-pointer transition-colors"}
       >
-        {children || (lang === 'en' ? 'Resume' : 'Currículo')}
+        {children || (isEn ? 'Resume' : 'Currículo')}
       </button>
 
       {/* Estrutura da Modal */}
@@ -30,25 +37,25 @@ export function ResumeModal({ className, children, lang = 'pt' }: ResumeModalPro
             {/* Cabeçalho da Modal */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
               <h3 className="font-heading font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-50">
-                {lang === 'en' ? 'Resume — Emerson Nascimento' : 'Currículo — Emerson Nascimento'}
+                {isEn ? 'Resume — Emerson Nascimento' : 'Currículo — Emerson Nascimento'}
               </h3>
               
               <div className="flex items-center gap-3">
                 {/* Botão de Download */}
                 <a
-                  href="/Curriculo_Emerson_Nascimento_2026.pdf"
-                  download="Curriculo-Emerson-Nascimento.pdf"
+                  href={pdfSrc}
+                  download={downloadFilename}
                   className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 rounded-lg transition-colors"
                 >
                   <IconDownload size={16} />
-                  {lang === 'en' ? 'Download PDF' : 'Baixar PDF'}
+                  {isEn ? 'Download PDF' : 'Baixar PDF'}
                 </a>
                 
                 {/* Botão Fechar (X) */}
                 <button
                   onClick={() => setIsOpen(false)}
                   className="p-2 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-50 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-full transition-colors"
-                  aria-label="Fechar modal"
+                  aria-label={isEn ? 'Close modal' : 'Fechar modal'}
                 >
                   <IconX size={18} />
                 </button>
@@ -58,9 +65,9 @@ export function ResumeModal({ className, children, lang = 'pt' }: ResumeModalPro
             {/* Corpo com o Visualizador de PDF */}
             <div className="flex-1 w-full bg-zinc-100 dark:bg-zinc-950 p-2 sm:p-4 overflow-hidden">
               <iframe
-                src="/Curriculo_Emerson_Nascimento_2026.pdf"
+                src={pdfSrc}
                 className="w-full h-full rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white"
-                title="Currículo Emerson Nascimento"
+                title={isEn ? 'Resume — Emerson Nascimento' : 'Currículo Emerson Nascimento'}
               />
             </div>
 
