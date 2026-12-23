@@ -1,4 +1,4 @@
-### O Código como Design: Construindo o portfólio como produto
+# O Código como Design: Construindo o portfólio como produto
 
 A decisão de abandonar plataformas No-Code e assumir o controle total da arquitetura, transformando o portfólio em uma prova real de habilidades entre Design e Engenharia.
 
